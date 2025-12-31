@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Subtitle Generator (Client-Side)</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>AI Subtitle Generator</h1>
+            <p>Generate subtitles locally on your device. Zero data upload. 100% Privacy.</p>
+        </header>
+
+        <main class="glass-panel">
+
+            <div class="controls-section">
+                <div class="file-upload-area" id="drop-area">
+                    <input type="file" id="file-input" accept="video/*,audio/*" hidden>
+                    <div class="upload-content">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                        <p>Click or Drag & Drop Video/Audio File</p>
+                    </div>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <label for="model-select">Model Size</label>
+                        <select id="model-select">
+                            <option value="Xenova/whisper-tiny" selected>Tiny (Fastest, ~40MB)</option>
+                            <option value="Xenova/whisper-base">Base (Balanced, ~75MB)</option>
+                            <option value="Xenova/whisper-small">Small (Better, ~250MB)</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-group">
+                        <label for="language-select">Language</label>
+                        <select id="language-select">
+                            <option value="auto">Auto-Detect</option>
+                            <option value="english">English</option>
+                            <option value="arabic">Arabic</option>
+                            <option value="spanish">Spanish</option>
+                            <option value="french">French</option>
+                            <option value="german">German</option>
+                            <!-- Add more as needed -->
+                        </select>
+                    </div>
+                </div>
+
+                <button id="start-btn" disabled>Start Transcription</button>
+            </div>
+
+            <div class="status-section" id="status-section" hidden>
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+                <p id="status-text">Ready</p>
+            </div>
+
+            <div class="result-section" id="result-section" hidden>
+                <textarea id="output-text" readonly placeholder="Subtitles will appear here..."></textarea>
+                <button id="download-btn" class="secondary-btn">Download .SRT</button>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Logic -->
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
